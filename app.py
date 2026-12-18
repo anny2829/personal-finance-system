@@ -332,7 +332,7 @@ with st.sidebar:
         st.rerun()
 
     st.divider()
-    st.subheader("➕ ④ 日常收支記帳")
+    st.subheader("➕ 日常收支記帳")
     t_date = st.date_input("日期", value=date.today())
     t_type = st.radio("類型", ["支出", "收入"], horizontal=True)
 
@@ -364,7 +364,7 @@ with st.sidebar:
         index=0
     )
 
-# 計算選定帳期的起訖日期（套用 ③ 結算日設定）
+# 計算選定帳期的起訖日期（套用  結算日設定）
 sel_year, sel_mon = map(int, selected_month.split("-"))
 period_start, period_end = get_billing_period(sel_year, sel_mon, billing_day)
 
@@ -378,7 +378,7 @@ month_tx = c.fetchall()
 c.execute("SELECT target_saving, expense_limit, yearly_saving_target FROM goals WHERE user_id=? AND month=?", (uid, selected_month))
 month_goal = c.fetchone()
 
-# 計算年度累計儲蓄（用於 ⑥ 年度財務目標）
+# 計算年度累計儲蓄（用於  年度財務目標）
 c.execute("SELECT type, SUM(amount) FROM transactions WHERE user_id=? AND t_date LIKE ? GROUP BY type", (uid, f"{sel_year}%"))
 year_sums = dict(c.fetchall())
 yearly_net_saving = year_sums.get("收入", 0.0) - year_sums.get("支出", 0.0)
@@ -389,7 +389,7 @@ total_exp = sum(r[4] for r in month_tx if r[2] == "支出")
 net_bal = total_inc - total_exp
 
 # ==========================================
-# 7. 主畫面與 ⑦ 超支提醒橫幅
+# 7. 主畫面與  超支提醒橫幅
 # ==========================================
 st.title("🏦 個人財務管理系統")
 
@@ -458,7 +458,7 @@ with tab1:
             st.info("本帳期尚無收支資料可繪製長條圖。")
 
     st.divider()
-    st.subheader("💡 ⑨ 財務分析與建議")
+    st.subheader("💡 財務分析與建議")
     g_sav = month_goal[0] if month_goal else 0
     g_lim = month_goal[1] if month_goal else 0
     advice_list = generate_insights(total_inc, total_exp, dict(cat_exp_dict), g_sav, g_lim, total_account_balance, sym)
@@ -466,13 +466,13 @@ with tab1:
         st.info(adv)
 
 # ==========================================
-# 分頁 2：⑤ 搜尋與篩選（含加總） & ④ 自訂分類
+# 分頁 2： 搜尋與篩選（含加總） &  自訂分類
 # ==========================================
 with tab2:
     col_search, col_cat = st.columns([2.5, 1])
 
     with col_search:
-        st.subheader("🔍 ⑤ 搜尋與篩選紀錄（自動加總）")
+        st.subheader("🔍 搜尋與篩選紀錄（自動加總）")
         with st.container(border=True):
             f_col1, f_col2 = st.columns(2)
             with f_col1:
@@ -538,7 +538,7 @@ with tab2:
             st.info("沒有符合篩選條件的紀錄。")
 
     with col_cat:
-        st.subheader("🏷️ ④ 自訂收支類別")
+        st.subheader("🏷️ 自訂收支類別")
         with st.form("add_cat_form"):
             new_cat_type = st.radio("類別屬性", ["支出", "收入"], horizontal=True)
             new_cat_name = st.text_input("新類別名稱", placeholder="例如：寵物、股息...")
@@ -554,10 +554,10 @@ with tab2:
                     st.rerun()
 
 # ==========================================
-# 分頁 3：⑥ 財務目標（每月 & 年度目標設定與追蹤）
+# 分頁 3： 財務目標（每月 & 年度目標設定與追蹤）
 # ==========================================
 with tab3:
-    st.subheader(f"🎯 ⑥ 財務目標設定與追蹤（{selected_month} / {sel_year} 年度）")
+    st.subheader(f"🎯 財務目標設定與追蹤（{selected_month} / {sel_year} 年度）")
     cur_saving_target = month_goal[0] if month_goal else 5000.0
     cur_expense_limit = month_goal[1] if month_goal else 15000.0
     cur_yearly_target = month_goal[2] if (month_goal and month_goal[2]) else 100000.0
@@ -604,7 +604,7 @@ with tab3:
         st.progress(exp_progress)
 
 # ==========================================
-# 分頁 4：⑧ 每月報表（顯示當月結餘與自動發送）
+# 分頁 4： 每月報表（顯示當月結餘與自動發送）
 # ==========================================
 with tab4:
     st.subheader("📧  每月財務結算報表")
@@ -654,10 +654,10 @@ with tab4:
         st.error("月份格式錯誤，請輸入 YYYY-MM（例如 2026-12）。")
 
 # ==========================================
-# 分頁 5：③ 個人化設定（幣別、結算日設定）
+# 分頁 5： 個人化設定（幣別、結算日設定）
 # ==========================================
 with tab5:
-    st.subheader("⚙️  個人化設定")
+    st.subheader("⚙️ 個人化設定")
     st.write("自訂您的主要記帳幣別與每月帳期結算日（例如發薪日為每月 5 號，可將結算日設為 5 號）。")
 
     with st.form("settings_form"):
